@@ -5,14 +5,12 @@ from langchain_groq import ChatGroq
 # Load environment variables
 load_dotenv()
 
-# ---------------- PAGE CONFIG ----------------
 st.set_page_config(
     page_title="AI Chatbot",
     page_icon="🤖",
     layout="centered",
 )
 
-# ---------------- SIDEBAR ----------------
 with st.sidebar:
     st.markdown("## 🤖 Generative AI Chatbot")
     st.markdown(
@@ -32,7 +30,6 @@ with st.sidebar:
     st.markdown("---")
     st.caption("© 2026 Vinayak K V")
 
-# ---------------- MAIN HEADER ----------------
 st.markdown(
     """
     <h1 style="text-align:center;">💬 Generative AI Chatbot</h1>
@@ -43,22 +40,18 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------------- SESSION STATE ----------------
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 
-# ---------------- DISPLAY CHAT HISTORY ----------------
 for message in st.session_state.chat_history:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-# ---------------- LLM INIT ----------------
 llm = ChatGroq(
     model="llama-3.3-70b-versatile",
     temperature=0.0,
 )
 
-# ---------------- USER INPUT ----------------
 user_prompt = st.chat_input("Type your message here...")
 
 if user_prompt:
@@ -87,7 +80,6 @@ if user_prompt:
     with st.chat_message("assistant"):
         st.markdown(assistant_response)
 
-# ---------------- FOOTER ----------------
 st.markdown(
     """
     <hr>
@@ -97,3 +89,4 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
